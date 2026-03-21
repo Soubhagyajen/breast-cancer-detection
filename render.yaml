@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: breast-cancer-predictor
+    runtime: python
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn breast_cancer_project.wsgi:application"
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.5"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "False"
